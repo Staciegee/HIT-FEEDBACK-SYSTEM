@@ -1,53 +1,16 @@
-# Frontend – HIT Feedback Management System
+# React + Vite
 
-## 1. Overview
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-The frontend provides the user interface through which students, staff, visitors, department administrators and system administrators interact with the HIT University-Wide Feedback Management System.
+Currently, two official plugins are available:
 
-## 2. Technologies
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Vite
-- Chart.js
+## React Compiler
 
-## 3. Responsibilities
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-The frontend will handle:
+## Expanding the ESLint configuration
 
-- User registration and login interfaces.
-- Feedback submission forms.
-- Anonymous and identified feedback options.
-- Feedback status displays.
-- Department management interfaces.
-- Administrative dashboards.
-- Feedback reports and visualisations.
-
-## 4. Setup Instructions
-
-### Install dependencies
-
-```powershell
-npm install
-```
-
-### Start the development server
-
-```powershell
-npm run dev
-```
-
-Frontend URL:
-
-http://localhost:5173/
-
-## 5. Development Guidelines
-
-- Use reusable React components.
-- Keep components organised.
-- Use consistent styling.
-- Connect to backend services through APIs.
-- Coordinate API requirements with the backend developer.
-- Commit changes using feature branches.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
