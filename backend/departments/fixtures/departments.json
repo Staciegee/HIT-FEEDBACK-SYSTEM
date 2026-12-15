@@ -1,0 +1,11 @@
+[
+  {"model": "departments.department", "pk": 1, "fields": {"name": "Registry", "email": "", "is_active": true}},
+  {"model": "departments.department", "pk": 2, "fields": {"name": "Finance", "email": "", "is_active": true}},
+  {"model": "departments.department", "pk": 3, "fields": {"name": "ICT Services", "email": "", "is_active": true}},
+  {"model": "departments.department", "pk": 4, "fields": {"name": "Library", "email": "", "is_active": true}},
+  {"model": "departments.department", "pk": 5, "fields": {"name": "Student Affairs", "email": "", "is_active": true}},
+  {"model": "departments.department", "pk": 6, "fields": {"name": "Accommodation", "email": "", "is_active": true}},
+  {"model": "departments.department", "pk": 7, "fields": {"name": "Security", "email": "", "is_active": true}},
+  {"model": "departments.department", "pk": 8, "fields": {"name": "Health Clinic", "email": "", "is_active": true}},
+  {"model": "departments.department", "pk": 9, "fields": {"name": "Engineering Faculty", "email": "", "is_active": true}}
+]
