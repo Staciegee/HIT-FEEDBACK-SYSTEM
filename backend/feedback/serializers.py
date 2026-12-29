@@ -1,7 +1,7 @@
-
 from rest_framework import serializers
 
-from .models import Department, Feedback
+from departments.models import Department
+from .models import Feedback
 
 
 class FeedbackCreateSerializer(serializers.ModelSerializer):
@@ -12,6 +12,7 @@ class FeedbackCreateSerializer(serializers.ModelSerializer):
         fields = [
             "reference_number",
             "feedback_type",
+            "submitter_category",
             "department",
             "message",
             "is_anonymous",
@@ -25,6 +26,7 @@ class FeedbackCreateSerializer(serializers.ModelSerializer):
 
         extra_kwargs = {
             "feedback_type": {"write_only": True},
+            "submitter_category": {"write_only": True},
             "department": {"write_only": True},
             "message": {"write_only": True},
             "is_anonymous": {"write_only": True},
@@ -33,6 +35,11 @@ class FeedbackCreateSerializer(serializers.ModelSerializer):
             "submitter_phone": {"write_only": True},
             "submitter_id_number": {"write_only": True},
         }
+
+        submitter_category = serializers.ChoiceField(
+    choices=Feedback.Category.choices,
+    required=True
+)
 
     def validate_department(self, value):
         if not value.is_active:
@@ -54,11 +61,13 @@ class FeedbackCreateSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     "Anonymous feedback must not contain personal details."
                 )
-
         else:
             if not name:
                 raise serializers.ValidationError(
-                    {"submitter_name": "Your name is required for identified feedback."}
+                    {
+                        "submitter_name":
+                        "Your name is required for identified feedback."
+                    }
                 )
 
             if not email and not phone:

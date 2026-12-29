@@ -23,40 +23,38 @@ def _generate_reference() -> str:
     part2 = "".join(secrets.choice(_REF_ALPHABET) for _ in range(6))
     return f"HIT-{part1}-{part2}"
 
-
-class Department(models.Model):
-    name = models.CharField(max_length=120, unique=True)
-    slug = models.SlugField(max_length=140, unique=True)
-    is_active = models.BooleanField(
-        default=True, help_text="Inactive departments are hidden from the submission form."
-    )
-
-    class Meta:
-        ordering = ["name"]
-
-    def __str__(self):
-        return self.name
-
-
 class Feedback(models.Model):
     class FeedbackType(models.TextChoices):
         COMPLIMENT = "compliment", "Compliment"
         COMPLAINT = "complaint", "Complaint"
         SUGGESTION = "suggestion", "Suggestion"
 
+    class Category(models.TextChoices):
+        STUDENT = "student", "Student"
+        STAFF = "staff", "Staff"
+        VISITOR = "visitor", "Visitor"
+
     class Status(models.TextChoices):
-        NEW = "new", "New"
-        UNDER_REVIEW = "under_review", "Under review"
-        IN_PROGRESS = "in_progress", "In progress"
+        RECEIVED = "received", "Received"
+        UNDER_REVIEW = "under_review", "Under Review"
+        RESPONDED = "responded", "Responded"
         RESOLVED = "resolved", "Resolved"
         CLOSED = "closed", "Closed"
 
+    submitter_category = models.CharField(
+    max_length=10,
+    choices=Category.choices,
+    null=True,
+    blank=True,
+)
+    
+    flagged_misrouted = models.BooleanField(default=False)
     reference_number = models.CharField(
         max_length=20, unique=True, editable=False, db_index=True
     )
     feedback_type = models.CharField(max_length=20, choices=FeedbackType.choices)
     department = models.ForeignKey(
-        Department, on_delete=models.PROTECT, related_name="feedback"
+        "departments.Department", on_delete=models.PROTECT, related_name="feedback"
     )
     message = models.TextField(max_length=5000)
 
@@ -73,7 +71,7 @@ class Feedback(models.Model):
     )
 
     status = models.CharField(
-        max_length=20, choices=Status.choices, default=Status.NEW, db_index=True
+        max_length=20, choices=Status.choices, default=Status.RECEIVED, db_index=True
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

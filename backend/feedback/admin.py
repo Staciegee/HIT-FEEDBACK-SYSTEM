@@ -1,12 +1,6 @@
 from django.contrib import admin
 
-from .models import Department, Feedback, StatusUpdate
-
-
-@admin.register(Department)
-class DepartmentAdmin(admin.ModelAdmin):
-    list_display = ("name", "slug", "is_active")
-    prepopulated_fields = {"slug": ("name",)}
+from .models import Feedback, StatusUpdate
 
 
 class StatusUpdateInline(admin.TabularInline):
@@ -16,8 +10,14 @@ class StatusUpdateInline(admin.TabularInline):
 
 @admin.register(Feedback)
 class FeedbackAdmin(admin.ModelAdmin):
-    list_display = ("reference_number", "feedback_type", "department", "is_anonymous", "status", "created_at")
-    list_filter = ("feedback_type", "department", "status", "is_anonymous")
+    list_display = (
+        "reference_number", "feedback_type", "submitter_category", "department",
+        "is_anonymous", "status", "flagged_misrouted", "created_at",
+    )
+    list_filter = (
+        "feedback_type", "submitter_category", "department", "status",
+        "is_anonymous", "flagged_misrouted",
+    )
     search_fields = ("reference_number", "message")
     readonly_fields = ("reference_number", "created_at", "updated_at")
     inlines = [StatusUpdateInline]
