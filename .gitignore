@@ -30,3 +30,8 @@ npm-debug.log*
 # Windows
 Thumbs.db
 desktop.ini
+
+.env
+.venv/
+db.sqlite3
+__pycache__/
